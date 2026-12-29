@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: north-star-web
+  namespace: north-star
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: north-star-web
+  template:
+    metadata:
+      labels:
+        app: north-star-web
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: web
+          image: ghcr.io/gmottola00/north-star-web:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: north-star-web
+  namespace: north-star
+spec:
+  selector:
+    app: north-star-web
+  ports:
+    - port: 80
+      targetPort: 80

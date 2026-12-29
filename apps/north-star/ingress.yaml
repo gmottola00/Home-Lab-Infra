@@ -1,0 +1,19 @@
+# Tailscale Operator ingress: crea un device "north-star" sulla tailnet con
+# certificato Let's Encrypt → https://north-star.<tailnet>.ts.net, raggiungibile
+# anche dal telefono connesso alla tailnet. HTTPS serve alla PWA: senza, il
+# service worker e l'installazione non funzionano.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: north-star
+  namespace: north-star
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: north-star-web
+      port:
+        number: 80
+  tls:
+    - hosts:
+        - north-star
