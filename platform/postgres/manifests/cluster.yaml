@@ -76,6 +76,11 @@ spec:
         login: true
         passwordSecret:
           name: pg-role-ordly
+      - name: north-star
+        ensure: present
+        login: true
+        passwordSecret:
+          name: pg-role-north-star
       # Dati interni di Mathesar (utenti, query salvate): database "mathesar".
       - name: mathesar
         ensure: present

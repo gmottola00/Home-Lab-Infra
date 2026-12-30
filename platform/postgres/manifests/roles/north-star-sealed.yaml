@@ -1,0 +1,17 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: pg-role-north-star
+  namespace: databases
+spec:
+  encryptedData:
+    password: AgBnEYiGVXG3PZVFgNwcwS+A8qvSJG+ULz1XxN1E7ckwwcV5q1zCuVm/k6Mb2GtMhDZGhiFHKNBI72KNkQIQO++gILKEH9Q89ORK8DwJTOPu+IeuYc+eUKiHkLhWYFTc2YxKvRtETmtaA7JrwRc03R/+NcFNRHpBOTFVuceiOBl8ibyjkDWBlvsRnGsO2eTyXLAq/KeAYgLqs9VgaAaYYYsDSYShfeJOVyVxW7172DRa0Pz048mP0beYZPpKN4pJDXNy7BgcqHgxJl7nCPj7/7sVjMc9tetmLM/sYNCv7D48Fc4D3stKuk8aRIc28S27t7d6PQxn3GFuq+EQqGt9+02wUhX97FNccuH3YLRcJggIoBi+3OP6F0OY37ptQPOOxMSuFEg9/BMpHizZ2DVf/dN5QwR9O/yjKrqaDwKa0xWav7YW/RFdp7y2M3jUEun3JvrODtDVXP754xvAa0XSvGVqDZbjpHajZTXrF+GB744JFyvijD3+zuYfbLjQkI/hWGji3+C8l5RGU6XNltTY4XF4kluxLbmXm103wLOHxOWglrBunTgda6aObbFCkJTiBieHQd2cFYR4jaJincEibpHm9Lo+cVTkMqkUhfbExkIGqlC5i7KJNJR4myR9d8vs6XaRRzIr3RupwXj8l7YgFR4gA6uYR39ylpx75dZZgSotvnHdIyYZz4V8C/uFLXYnwYbMCa8KwW2GP6SB3DVdVWBTqLoN0bmNcoWNsL2tlBE7bIbKYNc+SfgQy79u
+    username: AgCOWvyRqu3pjzoRWAJe1ldo0hQtxjKv87+ktD2wzMiyBEyU7uAW5wwQQWkXBmax6/JuI/mkSM5wtEZLHVGaMvu0v39uF55DCOfxP1MBUo8XEiqPi/JCl/Y4jaup9N7pjBXQCcERHL7qHyUEJJ3bawlQlG2JqedbedacxPflnGoQ/SbOetMoI0nHThFwyBbbh10QhMuh35HxRJqZ7s+X1hLqONbAa2B6PVNHBFa1X0TNGpboNq9LfK2nOXDwPAgEGQvetXSZ6eWOAWZS00BTcdomvvR0SbYMRv/xE9bZN72I3oksf9fTfQ6s14NsgRzttVmm20yJ1a/ewPfVRyomjxo4uQ0RJbR/li3vx9bqmcfUX4EtAVeG+nxiE6O951kinHhQe5mLpWg8EibRIXxb9ABzY2jsfX+g+OT/8Wfqimv0kPPmhwCxuMXINxMnWs+uydJjtUVur8QPzhPbgcHtWlAfaU0TCD48LKu+Cpv2f9bmGP8+J2hksgkgT2O6Fx/aR3WgJkiYJloA03UA6C6VEeJedlSr9WqcWGBeFdqd7G/qmVVZ4a6zR6BHWn4koX5kK+nrzsqRgzPtDZcYsV+X7h4OeLAhP2zYGwA5iKKqK2CHQvXJxD/Np0ceTW4FUXdOuThHKmEdCK1JN1UmYuBXehbdznUovAuMYCSDyswu9lD6W5uViqMKKNuJ+7x37pXbpZUWYhY+VKTJhyra
+  template:
+    metadata:
+      labels:
+        cnpg.io/reload: "true"
+      name: pg-role-north-star
+      namespace: databases
+    type: kubernetes.io/basic-auth

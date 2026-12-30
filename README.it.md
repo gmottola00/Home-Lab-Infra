@@ -57,6 +57,7 @@ flowchart LR
             fiscoai["fiscoai<br/>backend"]
             ordly["ordly<br/>web + backend"]
             northstar["north-star<br/>web"]
+            sysdesign["system-design<br/>web"]
             notify["notify-hub<br/>no Ingress"]
         end
 
@@ -74,7 +75,7 @@ flowchart LR
             obs["Prometheus · Loki<br/>Alloy · Grafana"]
         end
 
-        ts --> trip & tick & jarvis & alfred & interview & fiscoai & ordly & northstar
+        ts --> trip & tick & jarvis & alfred & interview & fiscoai & ordly & northstar & sysdesign
         ts --> argo & obs & litellm & z2m
         z2m <--> mqtt
     end
@@ -99,6 +100,7 @@ flowchart LR
 | `fiscoai` | FiscoAI (CRM + RAG per commercialisti) |
 | `ordly` | Ordly (ordini per attività alimentari), PWA web, `/api/*` → backend |
 | `north-star` | North Star (app di studio), PWA web senza backend |
+| `sysdesign` | System Design 3D (lezioni interattive), PWA web senza backend |
 | `zigbee` | UI di Zigbee2MQTT |
 
 **Dove stanno i dati:** Supabase (cloud) per Trip-AI e TickUp; `pg-shared`
@@ -144,13 +146,13 @@ al cluster = aggiungere un YAML lì e pushare.
 flowchart TD
     root["root<br/>bootstrap/root-app.yaml<br/><i>kubectl apply, una volta</i>"] --> dir["bootstrap/apps/*.yaml"]
 
-    dir --> a1["trip-ai"] & a2["tickup"] & a3["jarvis"] & a4["alfred"] & a5["interview"] & a6["notify"] & a7["iot"] & a8["fiscoai"] & a9["ordly"] & a10["north-star"]
+    dir --> a1["trip-ai"] & a2["tickup"] & a3["jarvis"] & a4["alfred"] & a5["interview"] & a6["notify"] & a7["iot"] & a8["fiscoai"] & a9["ordly"] & a10["north-star"] & a11["system-design"]
     dir --> p1["litellm"]
     dir --> p2["postgres<br/><i>multi-source</i>"]
     dir --> p3["observability<br/><i>multi-source</i>"]
     dir --> p4["qdrant"]
 
-    a1 & a2 & a3 & a4 & a5 & a6 & a7 & a8 & a9 & a10 & p1 -.-> k["apps/#lt;nome#gt;/<br/>kustomize"]
+    a1 & a2 & a3 & a4 & a5 & a6 & a7 & a8 & a9 & a10 & a11 & p1 -.-> k["apps/#lt;nome#gt;/<br/>kustomize"]
     p2 -.-> pc["chart cloudnative-pg<br/>+ platform/postgres/"]
     p3 -.-> oc["chart upstream<br/>+ platform/observability/"]
     p4 -.-> qc["platform/qdrant/manifests<br/>kustomize"]
@@ -180,6 +182,7 @@ apps/
   iot/                      # Zigbee2MQTT + Mosquitto: prese smart, accensione della GPU
   ordly/                    # ordini per attività alimentari, multi-tenant su pg-shared
   north-star/               # app di studio: solo web statico, progressi nel browser
+  system-design/            # lezioni di system design: solo web statico
 scripts/                    # helper richiamati dal Makefile (seal, pg-user, rekey, ...)
 legacy/                     # vecchio draft Caddy + docker-compose (riferimento storico)
 ```

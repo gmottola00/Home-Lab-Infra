@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: north-star-api
+  namespace: north-star
+spec:
+  # Una replica: l'API è una tabella chiave/valore per una persona sola.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: north-star-api
+  template:
+    metadata:
+      labels:
+        app: north-star-api
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: api
+          image: ghcr.io/gmottola00/north-star-api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            # DATABASE_URL verso pg-shared (make pg-user APP=north-star).
+            - secretRef:
+                name: north-star-db
+          # La tabella si crea all'avvio, prima che /health risponda.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: north-star-api
+  namespace: north-star
+spec:
+  selector:
+    app: north-star-api
+  ports:
+    - port: 8000
+      targetPort: 8000

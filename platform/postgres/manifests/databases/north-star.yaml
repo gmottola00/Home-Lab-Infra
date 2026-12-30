@@ -1,0 +1,14 @@
+# Database di North Star: la tabella kv della sincronizzazione dei progressi.
+# Lo schema lo crea l'API all'avvio (CREATE TABLE IF NOT EXISTS).
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: pg-shared-north-star
+  namespace: databases
+spec:
+  cluster:
+    name: pg-shared
+  name: north-star
+  owner: north-star
+  # Default esplicito: togliere questo CR non fa DROP DATABASE.
+  databaseReclaimPolicy: retain

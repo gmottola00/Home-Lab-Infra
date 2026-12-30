@@ -1,0 +1,19 @@
+# Tailscale Operator ingress: crea un device "sysdesign" sulla tailnet con
+# certificato Let's Encrypt → https://sysdesign.<tailnet>.ts.net, raggiungibile
+# anche dal telefono connesso alla tailnet. HTTPS serve alla PWA: senza, il
+# service worker e l'installazione non funzionano.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: system-design
+  namespace: system-design
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: system-design-web
+      port:
+        number: 80
+  tls:
+    - hosts:
+        - sysdesign

@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: north-star
   namespace: argocd
+  annotations:
+    # Dopo postgres-base: il database e il ruolo dell'app vivono lì.
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   project: default
   source:
