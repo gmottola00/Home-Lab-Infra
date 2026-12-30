@@ -18,6 +18,10 @@ spec:
       containers:
         - name: web
           image: ghcr.io/gmottola00/north-star-web:latest
+          env:
+            # nginx inoltra /api qui (north-star-api.north-star.svc, abbreviato nel namespace).
+            - name: BACKEND_UPSTREAM
+              value: north-star-api:8000
           ports:
             - containerPort: 80
           readinessProbe:

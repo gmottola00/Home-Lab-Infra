@@ -14,6 +14,7 @@ resources:
   - databases/notify.yaml
   - databases/fiscoai.yaml
   - databases/ordly.yaml
+  - databases/north-star.yaml
   - databases/mathesar.yaml
   # Password dei ruoli (basic-auth, sigillate da `make pg-user APP=...`).
   - roles/interview-sealed.yaml
@@ -21,5 +22,6 @@ resources:
   - roles/notify-sealed.yaml
   - roles/fiscoai-sealed.yaml
   - roles/ordly-sealed.yaml
+  - roles/north-star-sealed.yaml
   - roles/mathesar-sealed.yaml
   - roles/readonly-sealed.yaml

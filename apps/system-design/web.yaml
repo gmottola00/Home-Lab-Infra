@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: system-design-web
+  namespace: system-design
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: system-design-web
+  template:
+    metadata:
+      labels:
+        app: system-design-web
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: web
+          image: ghcr.io/gmottola00/system-design-web:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: system-design-web
+  namespace: system-design
+spec:
+  selector:
+    app: system-design-web
+  ports:
+    - port: 80
+      targetPort: 80
