@@ -9,4 +9,4 @@ resources:
 # La CI di North-Star aggiorna newTag a ogni push su main. Non modificarlo a mano.
 images:
   - name: ghcr.io/gmottola00/north-star-web
-    newTag: latest
+    newTag: 255276b6cd13cd9135b7fe4b087bec22d0657370
