@@ -1,0 +1,39 @@
+{
+  "projects": [
+    {
+      "app": "alfred",
+      "repo": "Alfred",
+      "library": false
+    },
+    {
+      "app": "north-star",
+      "repo": "North-Star",
+      "library": false
+    },
+    {
+      "app": "system-design",
+      "repo": "System-Design",
+      "library": false
+    },
+    {
+      "app": "ordly",
+      "repo": "Ordly",
+      "library": false
+    },
+    {
+      "app": "fiscoai",
+      "repo": "FiscoAI",
+      "library": false
+    },
+    {
+      "app": "trip-ai",
+      "repo": "Trip-AI",
+      "library": false
+    },
+    {
+      "app": "tickup",
+      "repo": "Tickup",
+      "library": false
+    }
+  ]
+}
