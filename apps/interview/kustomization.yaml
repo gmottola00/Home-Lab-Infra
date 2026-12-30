@@ -32,4 +32,4 @@ configMapGenerator:
 # newTag by hand.
 images:
   - name: ghcr.io/gmottola00/interview-backend
-    newTag: 571567720e4925f36e498f633dde896cb2ae6e94
+    newTag: 65881896b7f0b0ef3f35fafabd7506e48e0d68d9
