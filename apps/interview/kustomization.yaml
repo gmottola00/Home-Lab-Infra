@@ -24,6 +24,9 @@ configMapGenerator:
       # response_format json_object: LiteLLM lo traduce per Anthropic. Se Haiku
       # lo rifiuta, false (i prompt chiedono comunque JSON).
       - LLM_JSON_MODE=true
+      # System Design 3D (apps/system-design): dopo la valutazione l'app linka
+      # la lezione della categoria. Vuota = nessun link.
+      - LESSONS_URL=https://sysdesign.tail682dc3.ts.net
 # CI (tech-interview-generator, deploy.yml) bumps newTag to the commit SHA on
 # every push to main; ArgoCD picks up the commit and rolls out. Do not edit
 # newTag by hand.
