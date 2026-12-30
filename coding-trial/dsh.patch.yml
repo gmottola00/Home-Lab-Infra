@@ -1,0 +1,23 @@
+# DeepSeek Harness usa solo il modello locale, con gli strumenti nativi
+# (bash, read, edit...) invece di `run_code`, più adatti a un modello piccolo.
+- id: llm-pi-ai
+  config:
+    providers:
+      local:
+        apiKeyEnv: LOCAL_API_KEY
+        api: openai-completions
+        baseURL: http://llama:8080/v1
+        models:
+          - id: coder
+            contextWindow: 131072
+            maxTokens: 16384
+            compat:
+              maxTokensField: max_tokens
+- id: agent-default-model
+  config:
+    provider: local
+    model: coder
+- id: tool-registry-ptc
+  disabled: true
+- id: tool-registry-native
+  disabled: false

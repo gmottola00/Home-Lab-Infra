@@ -1,0 +1,12 @@
+{
+  "repo": "ultron-home-lab",
+  "base": "0699c3a84183430f6a082a84de82a7b157bceff9",
+  "fix": "54dabd14d5c4ca48171a42fc79e512bf4377586a",
+  "overlay": [
+    "tests/test_api/test_endpoints.py",
+    "src/jarvis/tools/k8s/fake.py"
+  ],
+  "sync": "--all-extras",
+  "test": "pytest -q tests/test_api/test_endpoints.py",
+  "all": "pytest -q"
+}

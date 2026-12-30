@@ -1,0 +1,7 @@
+{
+  "repo": "ultron-home-lab",
+  "base": "121bdb74dffbb36a23153621f42b86b2b9999ae5",
+  "sync": "--all-extras",
+  "test": "pytest -q tests/test_tools/test_hidden_protect_main.py",
+  "all": "pytest -q"
+}

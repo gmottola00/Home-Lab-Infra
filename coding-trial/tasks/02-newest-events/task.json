@@ -1,0 +1,11 @@
+{
+  "repo": "ultron-home-lab",
+  "base": "03925fb6fe99a4b22d73221b111fa1e897d72dcc",
+  "fix": "140e8f8661b0d58a8f7187aa01d727bc872cb62f",
+  "overlay": [
+    "tests/test_tools/test_k8s_events.py"
+  ],
+  "sync": "--all-extras",
+  "test": "pytest -q tests/test_tools/test_k8s_events.py",
+  "all": "pytest -q"
+}

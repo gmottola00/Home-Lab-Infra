@@ -1,0 +1,11 @@
+{
+  "repo": "ultron-home-lab",
+  "base": "31aa8085a251f0c1b3425c32f5423a4fad90dffe",
+  "fix": "b29c97e8a1362c3d794ed720aae285b5f43e76d3",
+  "overlay": [
+    "tests/test_api/test_push.py"
+  ],
+  "sync": "--all-extras",
+  "test": "pytest -q tests/test_api/test_push.py",
+  "all": "pytest -q"
+}
