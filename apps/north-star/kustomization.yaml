@@ -12,6 +12,6 @@ resources:
 # La CI di North-Star (web.yml e api.yml) aggiorna newTag a ogni push su main. Non modificarlo a mano.
 images:
   - name: ghcr.io/gmottola00/north-star-web
-    newTag: 1915686244e29aa06f8e7fce5c5e1ca8b59a02d9
+    newTag: 01ba04405ed37c0a703c88ff1867933a69240182
   - name: ghcr.io/gmottola00/north-star-api
     newTag: 01ba04405ed37c0a703c88ff1867933a69240182
