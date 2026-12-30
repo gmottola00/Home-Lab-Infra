@@ -14,4 +14,4 @@ images:
   - name: ghcr.io/gmottola00/north-star-web
     newTag: 255276b6cd13cd9135b7fe4b087bec22d0657370
   - name: ghcr.io/gmottola00/north-star-api
-    newTag: latest
+    newTag: 1e0c14125ae5bc2410015adb039bd879a2570f55
