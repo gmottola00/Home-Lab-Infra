@@ -9,4 +9,4 @@ resources:
 # La CI di System-Design aggiorna newTag a ogni push su main. Non modificarlo a mano.
 images:
   - name: ghcr.io/gmottola00/system-design-web
-    newTag: latest
+    newTag: 0970479c581f10db46c2f79de71138313f82d6c5
