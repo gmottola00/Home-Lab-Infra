@@ -5,6 +5,7 @@ resources:
   - backend.yaml
   - web.yaml
   - ingress.yaml
+  - networkpolicy.yaml
   # Encrypted with kubeseal — safe to commit; only the in-cluster controller
   # can decrypt them.
   # alfred-secrets: ANTHROPIC_API_KEY (chiave virtuale LiteLLM, make litellm-rekey APP=alfred)
