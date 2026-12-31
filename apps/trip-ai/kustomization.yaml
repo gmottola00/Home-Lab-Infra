@@ -15,4 +15,4 @@ images:
   - name: ghcr.io/gmottola00/trip-ai-backend
     newTag: fe6cd36a8ac011eeb5e9467d1945e8a289e031a7
   - name: ghcr.io/gmottola00/trip-ai-web
-    newTag: 3374db446c131796be56dcb7767305c8ab197a1d-7-1
+    newTag: ba641b2e8cef79dfad7c1004c1b47e21b3c07822-8-1
