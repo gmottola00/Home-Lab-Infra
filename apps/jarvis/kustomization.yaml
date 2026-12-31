@@ -43,4 +43,4 @@ images:
   - name: ghcr.io/gmottola00/jarvis-backend
     newTag: 2e1d5cb9b029bd6f26eb8ec38e40f008c4c09481
   - name: ghcr.io/gmottola00/jarvis-web
-    newTag: 2e1d5cb9b029bd6f26eb8ec38e40f008c4c09481
+    newTag: a2b3e1bdc760841f07befdd5c9b9f0d464488c00
