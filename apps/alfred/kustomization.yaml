@@ -34,6 +34,6 @@ configMapGenerator:
 # main; ArgoCD picks up the commit and rolls out. Do not edit newTag by hand.
 images:
   - name: ghcr.io/gmottola00/alfred-backend
-    newTag: ad8acc095426276f126c8280fe51b910fa94e7f2
+    newTag: 290ad1eb3c7c640bb8542c884ff5b2467211037a
   - name: ghcr.io/gmottola00/alfred-web
     newTag: 290ad1eb3c7c640bb8542c884ff5b2467211037a
