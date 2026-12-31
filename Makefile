@@ -299,6 +299,13 @@ ordly-tenant: ## Crea un'attività su Ordly e stampa il token del titolare (NAME
 	@test -n "$(NAME)" || { echo 'uso: make ordly-tenant NAME="Pescheria Rossi" [SECTOR=fish]'; exit 1; }
 	kubectl -n ordly exec deploy/ordly-backend -- python -m ordly.bootstrap "$(NAME)" --sector $(or $(SECTOR),generic)
 
+##@ Alfred
+
+.PHONY: alfred-bank-key
+alfred-bank-key: ## Chiave di Enable Banking per leggere Fineco, sigillata (KEY=~/Downloads/<application-id>.pem)
+	@test -n "$(KEY)" || { echo 'uso: make alfred-bank-key KEY=~/Downloads/<application-id>.pem [ID=application-id]'; exit 1; }
+	@scripts/alfred-bank-key.sh $(KEY) $(ID)
+
 ##@ Notifiche (notify-hub)
 
 .PHONY: notify-vapid
