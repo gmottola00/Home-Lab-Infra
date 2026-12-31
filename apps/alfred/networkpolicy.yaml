@@ -1,0 +1,23 @@
+# L'API di Alfred non ha un login: dentro ci sono i conti e, con Casa, i
+# documenti. Il sito la raggiunge passando da nginx, quindi l'unico che deve
+# poterle parlare è il pod alfred-web; il resto del cluster resta fuori.
+# k3s applica le NetworkPolicy di default. Le probe del kubelet partono dal nodo
+# stesso, che kube-router lascia sempre passare verso i pod locali: non serve una
+# regola per loro. Il traffico in uscita non cambia.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: alfred-backend
+  namespace: alfred
+spec:
+  podSelector:
+    matchLabels:
+      app: alfred-backend
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: alfred-web
+      ports:
+        - port: 8000
