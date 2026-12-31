@@ -40,6 +40,11 @@ spec:
             # NOTIFY_TOKEN per notify-hub (make notify-token APP=alfred).
             - secretRef:
                 name: alfred-notify
+            # Lettura di Fineco (make alfred-bank-key KEY=...). Facoltativo: senza,
+            # la pagina Importa accetta solo l'Excel.
+            - secretRef:
+                name: alfred-bank
+                optional: true
           # Le migrazioni girano nel lifespan prima che /health risponda: una
           # migrazione fallita = pod mai Ready, e il vecchio dato resta intatto.
           readinessProbe:
