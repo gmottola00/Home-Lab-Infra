@@ -1,0 +1,14 @@
+{
+  "repo": "quaerium",
+  "base": "7247725f7d1e8a90ed0aba68880fed59f57cc2cb",
+  "fix": "846f18c4cc7bc958f1d5ca7d9402464393e2a0d6",
+  "overlay": [
+    "tests/agents/conftest.py",
+    "tests/agents/test_policy.py",
+    "tests/agents/test_runner.py",
+    "tests/agents/test_server.py"
+  ],
+  "sync": "--extra dev --extra agents --extra server",
+  "test": "pytest -q --no-cov tests/agents/test_policy.py tests/agents/test_runner.py tests/agents/test_server.py",
+  "all": "pytest -q --no-cov tests/agents tests/test_rag"
+}

@@ -1,0 +1,3 @@
+The agent's tool `commit_file` in `src/jarvis/tools/github/tools.py` says "never commit directly to the default branch", but nothing enforces it, and it runs without approval. A mistake would be deployed at once.
+
+Make the tool refuse to commit to the repository's default branch, asking the GitHub client which one that is. Also refuse the equivalent spelling `refs/heads/<branch>`. The refusal must happen before anything is written, and must tell the model to create a branch and open a pull request instead. Follow the way the other tools in this file report a refusal. Other branches keep working. Add tests.

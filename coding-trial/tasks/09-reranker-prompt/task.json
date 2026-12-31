@@ -1,0 +1,7 @@
+{
+  "repo": "quaerium",
+  "base": "8e83067b4000f0c91f59ca26b2970a5a0261e88d",
+  "sync": "--extra dev --extra agents --extra server",
+  "test": "pytest -q --no-cov tests/test_rag/test_hidden_reranker.py",
+  "all": "pytest -q --no-cov tests/agents tests/test_rag"
+}
