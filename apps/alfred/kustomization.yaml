@@ -13,6 +13,8 @@ resources:
   - db-sealed-secret.yaml
   # alfred-notify: NOTIFY_TOKEN per notify-hub (make notify-token APP=alfred)
   - notify-sealed-secret.yaml
+  # alfred-bank: chiave di Enable Banking (make alfred-bank-key KEY=...)
+  - bank-sealed-secret.yaml
   - ghcr-pull-secret.yaml
 configMapGenerator:
   - name: alfred-config
