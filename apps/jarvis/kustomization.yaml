@@ -43,6 +43,6 @@ configMapGenerator:
 # main; ArgoCD picks up the commit and rolls out. Do not edit newTag by hand.
 images:
   - name: ghcr.io/gmottola00/jarvis-backend
-    newTag: 866e8c6bb95832d466adb25cc77256fb0561f177
+    newTag: db884da61c6eb8ed4699628c11f5e59974d3bda7
   - name: ghcr.io/gmottola00/jarvis-web
     newTag: c651548b090bafa66fbc63cfc92f1a3873cf6037
