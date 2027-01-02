@@ -4,8 +4,8 @@ metadata:
   name: jarvis-backend
   namespace: jarvis
 spec:
-  # Una sola replica: sessioni e approvazioni in sospeso vivono in memoria
-  # finché non arrivano Postgres e Redis. Due repliche avrebbero due memorie.
+  # Una sola replica: chat e approvazioni stanno su Postgres, ma l'elenco delle
+  # esecuzioni e delle approvazioni in attesa è servito dalla memoria del pod.
   replicas: 1
   selector:
     matchLabels:
@@ -35,6 +35,14 @@ spec:
             # NOTIFY_TOKEN per notify-hub (make notify-token APP=jarvis).
             - secretRef:
                 name: jarvis-notify
+          env:
+            # Verso pg-shared (make pg-user APP=jarvis): chat, approvazioni in
+            # sospeso e storico sopravvivono ai riavvii.
+            - name: JARVIS_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: jarvis-db
+                  key: DATABASE_URL
           readinessProbe:
             httpGet:
               path: /health

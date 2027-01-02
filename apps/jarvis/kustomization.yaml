@@ -12,6 +12,8 @@ resources:
   - ghcr-pull-secret.yaml
   # jarvis-notify: NOTIFY_TOKEN per notify-hub (make notify-token APP=jarvis)
   - notify-sealed-secret.yaml
+  # jarvis-db: DATABASE_URL verso pg-shared (make pg-user APP=jarvis)
+  - db-sealed-secret.yaml
 # Configurazione non segreta. Il generator aggiunge al nome un hash del
 # contenuto (jarvis-config-<hash>) e aggiorna i riferimenti nel Deployment:
 # un valore cambiato produce un pod template diverso, quindi un rollout. Una

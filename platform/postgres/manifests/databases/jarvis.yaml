@@ -1,0 +1,14 @@
+# Chat, approvazioni in sospeso e storico di Ultron (jarvis). Le tabelle le crea
+# l'app all'avvio.
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: pg-shared-jarvis
+  namespace: databases
+spec:
+  cluster:
+    name: pg-shared
+  name: jarvis
+  owner: jarvis
+  # Default esplicito: togliere questo CR non fa DROP DATABASE.
+  databaseReclaimPolicy: retain
