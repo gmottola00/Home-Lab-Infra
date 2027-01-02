@@ -32,4 +32,4 @@ images:
   - name: ghcr.io/gmottola00/ordly-backend
     newTag: cb32cefd7214b6734792c44a06a1a71805d02a9d
   - name: ghcr.io/gmottola00/ordly-web
-    newTag: cb32cefd7214b6734792c44a06a1a71805d02a9d
+    newTag: e52d94ccfa5f18cf88dc5f504e0cbeea767badd1
