@@ -30,6 +30,6 @@ configMapGenerator:
 # main; ArgoCD picks up the commit and rolls out. Do not edit newTag by hand.
 images:
   - name: ghcr.io/gmottola00/ordly-backend
-    newTag: cb32cefd7214b6734792c44a06a1a71805d02a9d
+    newTag: 28cb2a890b64dd51854bca029b3066b65e8f1352
   - name: ghcr.io/gmottola00/ordly-web
     newTag: 28cb2a890b64dd51854bca029b3066b65e8f1352
