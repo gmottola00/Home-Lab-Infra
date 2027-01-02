@@ -36,4 +36,4 @@ images:
   - name: ghcr.io/gmottola00/alfred-backend
     newTag: 290ad1eb3c7c640bb8542c884ff5b2467211037a
   - name: ghcr.io/gmottola00/alfred-web
-    newTag: dd69625a8807ab734deb3657cf09f0e29b31f5b8
+    newTag: 5f3c7603110fa0199bb952615b9f79c49037bf08
