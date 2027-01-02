@@ -24,7 +24,7 @@ spec:
           annotations:
             summary: Postgres pg-shared è giù
             description: >-
-              Tutte le app su pg-shared (interview, alfred, notify, fiscoai, ordly, north-star)
+              Tutte le app su pg-shared (interview, alfred, notify, fiscoai, ordly, north-star, jarvis)
               sono senza database. make pg-status; kubectl -n databases logs pg-shared-1.
 
         - alert: PgSharedDiskFilling

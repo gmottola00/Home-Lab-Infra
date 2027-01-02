@@ -81,6 +81,11 @@ spec:
         login: true
         passwordSecret:
           name: pg-role-north-star
+      - name: jarvis
+        ensure: present
+        login: true
+        passwordSecret:
+          name: pg-role-jarvis
       # Dati interni di Mathesar (utenti, query salvate): database "mathesar".
       - name: mathesar
         ensure: present
